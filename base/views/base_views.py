@@ -35,9 +35,9 @@ def login(request):
 
         print(user)
         if user is not None:
-            profile = Profile.objects.get(user=user)
-            if not profile.is_verified:
-                messages.warning(request, "Your email has not been verified. Please verify before logging in.")
+            profile = getattr(user, "profile", None)
+            if not profile or not profile.email_verified:
+                messages.warning(request, "Please verify your email before logging in.")
                 return redirect("verify_email")
             
             auth_login(request, user)
