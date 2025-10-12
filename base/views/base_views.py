@@ -35,17 +35,20 @@ def login(request):
 
         print(user)
         if user is not None:
+            if user.is_superuser:
+                auth_login(request, user)
+                messages.success(request, f"Welcome back, {user.first_name}!")
+                return redirect("admin_dashboard")
+
+            # For non-admins, require email verification
             profile = getattr(user, "profile", None)
             if not profile or not profile.email_verified:
                 messages.warning(request, "Please verify your email before logging in.")
                 return redirect("verify_email")
-            
-            auth_login(request, user)
-            
 
-            if user.is_superuser:
-                return redirect("admin_dashboard")  
-           
+            # Verified normal user — proceed
+            auth_login(request, user)
+            messages.success(request, f"Welcome back, {user.first_name}!")
             return redirect("landing") 
         else:
             messages.error(request, "Invalid credentials. Please try again.")
