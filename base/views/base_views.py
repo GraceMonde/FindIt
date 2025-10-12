@@ -6,7 +6,10 @@ from django.db.models import Q
 import re
 from base.models import Profile
 from base.utils import template_pass
-
+import random
+import re
+from django.shortcuts import get_object_or_404
+from django.core.mail import send_mail
 
 def login(request):
     if request.method == "POST":
@@ -32,6 +35,11 @@ def login(request):
 
         print(user)
         if user is not None:
+            profile = Profile.objects.get(user=user)
+            if not profile.is_verified:
+                messages.warning(request, "Your email has not been verified. Please verify before logging in.")
+                return redirect("verify_email")
+            
             auth_login(request, user)
             
 
@@ -103,20 +111,66 @@ def register(request):
             first_name=first_name,
             last_name=last_name,
         )
+        
+        code = f"{random.randint(100000, 999999)}"
+
 
         profile = Profile.objects.create(
             user=user,
             mobile_number=mobile_no,
+            verification_code=code
         )
         profile.save()
+        
+        # Send email
+        send_mail(
+            subject="Verify Your Email – FINDII Lost & Found Portal",
+            message=(
+                f"Dear {first_name},\n\n"
+                "Thank you for registering on the FINDII Lost & Found platform.\n\n"
+                f"Your 6-digit email verification code is: **{code}**\n\n"
+                "Please enter this code on the verification page to activate your account.\n\n"
+                "If you did not create an account, please ignore this email.\n\n"
+                "Kind regards,\n"
+                "The FINDII Lost & Found Team\n"
+                "University of Zambia\n"
+                "Email: support@unza.zm"
+            ),
+            from_email="FINDIT Lost & Found",  # looks more official
+            recipient_list=[email],
+            fail_silently=False,
+        )
+
 
         messages.success(
             request, "Your account has been created successfully! Please log in."
         )
-        return redirect("login")
+        messages.info(request, "A verification code has been sent to your email.")
+        request.session["pending_user"] = user.id  # store temporarily for verification
+        return redirect("verify_email")
 
     context = {}
     return render(request, template_pass("base", "register"), context)
+
+
+def verify_email(request):
+    user_id = request.session.get("pending_user")
+    user = get_object_or_404(User, id=user_id)
+    profile = user.profile
+
+    if request.method == "POST":
+        entered_code = request.POST.get("verification_code")
+
+        if entered_code == profile.verification_code:
+            profile.email_verified = True
+            profile.verification_code = None
+            profile.save()
+            messages.success(request, "Your email has been verified successfully!")
+            return redirect("login")
+        else:
+            messages.error(request, "Invalid verification code. Please try again.")
+
+    return render(request, template_pass("base", "verify_email"), {"email": user.email})
 
 
 def logout_view(request):

@@ -9,6 +9,7 @@ urlpatterns = [
     path('login/', base_views.login, name='login'),
     path('register/', base_views.register, name='register'),
     path('logout/', base_views.logout_view, name='logout'),
+    path("verify-email/", base_views.verify_email, name="verify_email"),
     
     # findit views
     path('', findit_views.landing, name='landing'),
