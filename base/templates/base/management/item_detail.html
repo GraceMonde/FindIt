@@ -84,43 +84,8 @@
                                     <h6 class="mt-2 mb-3 f-w-500">
                                         {{item.description}}.
                                     </h6>
-                                                                        <!-- Claim Modal -->
-                                    <div class="modal fade" id="claimModal" tabindex="-1" aria-labelledby="claimModalLabel" aria-hidden="true">
-                                    <div class="modal-dialog">
-                                        <form method="POST" action="{% url 'claim_item' item.id %}">
-                                        {% csrf_token %}
-                                        <div class="modal-content">
-                                            <div class="modal-header">
-                                            <h5 class="modal-title" id="claimModalLabel">Claim Item</h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                            </div>
-                                            <div class="modal-body">
-                                            <p>Please answer the security questions to claim this item:</p>
-                                            <div class="mb-3">
-                                                <label for="security_answer_1" class="form-label">{{ item.question_one }}</label>
-                                                <input type="text" class="form-control" name="security_answer_1" required>
-                                            </div>
-
-                                            {% if item.question_two %}
-                                            <div class="mb-3">
-                                                <label for="security_answer_2" class="form-label">{{ item.question_two }}</label>
-                                                <input type="text" class="form-control" name="security_answer_2" required>
-                                            </div>
-                                            {% endif %}
-                                            </div>
-                                            <div class="modal-footer">
-                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                                            <button type="submit" class="btn btn-primary">Submit Claim</button>
-                                            </div>
-                                        </div>
-                                        </form>
-                                    </div>
-                                    </div>
-
-                         
-
-                                
-                                
+                                    <button type="button" class="btn btn-primary" >Item Collected?</button>
+                                                                    
 
                                 </div>
 

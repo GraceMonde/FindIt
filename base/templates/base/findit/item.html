@@ -100,7 +100,7 @@
                                                 {% if item.post_type == 'found' %}
                                                 <button type="button" class="btn btn-primary"  data-bs-toggle="modal" data-bs-target="#claimModal">Claim Item</button>
                                                 {% else %}
-                                                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#reportFoundModal">Found Item</button>
+                                               <a href="{% url 'found_lost_item_claim' item.id %}" class="btn btn-success">Found Item?</a>
                                                 {% endif %}
                                             </div>
                                         </div>

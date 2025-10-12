@@ -55,6 +55,12 @@ class ItemPost(models.Model):
 
 
 class ClaimRequest(models.Model):
+    
+    CLAIM_TYPE_CHOICES = [
+        ("lost_claim", "Lost Claim"),
+        ("found_claim", "Found Claim"),
+    ]
+      
     STATUS_CHOICES = [
         ("pending", "Pending"),
         ("owner_accepted", "Accepted By Owner"),
@@ -64,6 +70,7 @@ class ClaimRequest(models.Model):
 
     item_post = models.ForeignKey(ItemPost, on_delete=models.CASCADE, related_name="claims")
     claimant = models.ForeignKey(Profile, on_delete=models.CASCADE, related_name="claims_made")
+    claim_type = models.CharField(max_length=20, choices=CLAIM_TYPE_CHOICES, default="lost_claim")
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="pending")
     security_answer_one = models.TextField(blank=True, null=True)
     security_answer_two = models.TextField(blank=True, null=True)

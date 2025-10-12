@@ -128,6 +128,30 @@ def claim_item(request, item_id):
     return redirect("item_detail", item_id=item.id)
 
 
+def found_lost_item_claim(request, item_id):
+    item = get_object_or_404(ItemPost, id=item_id)
+    
+    # Prevent duplicate found claims for the same user & item
+    existing_claim = ClaimRequest.objects.filter(
+        item_post=item, claimant=request.user.profile
+    ).first()
+
+    if existing_claim:
+        messages.info(request, "You’ve already reported this item as found.")
+        return redirect("lost_found")  # or wherever you list items
+
+    # Create the found claim (no questions needed)
+    ClaimRequest.objects.create(
+        item_post=item,
+        claimant=request.user.profile,
+        status="pending",  # or "pending" depending on your flow
+    )
+
+    messages.success(request, "Item has been marked as found and reported successfully.")
+    return redirect("item_detail", item_id=item.id)
+
+
+
 @login_required
 def update_claim(request, claim_id):
     claim = get_object_or_404(ClaimRequest, id=claim_id)
