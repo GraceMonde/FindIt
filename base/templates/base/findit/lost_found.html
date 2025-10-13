@@ -1,0 +1,260 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}FindIt{% endblock title %}
+ {% block style %}
+    <style>
+        .blurred {
+            filter: blur(20px);
+        }
+</style>
+ {% endblock style %}
+{% block body_class %}component-page{% endblock %}
+{% block content %}
+{% include "base/findit/partials/_nav.html" %}
+
+<section class="component-block">
+
+    <div class="container">
+        <div class="col-md-6 col-xl-12">
+            <div class="card social-widget-card bg-dark">
+                <div class="card-body">
+                    <h3 class="text-white m-0">Lost and Found Items</h3>
+                    <span class="m-t-10">{{items.count}} Items</span>
+                    <i class="fas fa-box-open"></i>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xl-3">
+                <div class="offcanvas-xl offcanvas-start component-offcanvas"
+                    tabindex="-1" id="offcanvas_component">
+                    <div class="offcanvas-header">
+                        <button type="button" class="btn-close"
+                            data-bs-dismiss="offcanvas"
+                            data-bs-target="#offcanvas_component"
+                            aria-label="Close"></button>
+                    </div>
+                    <div class="offcanvas-body p-0">
+                        <div class="card component-list-card position-xl-fixed">
+                            <div class="card-header">
+                                <div class="form-search">
+                                    <i class="ti ti-search"></i>
+                                    <input type="search" class="form-control"
+                                        placeholder="Search Categories"
+                                        id="compo-menu-search" />
+                                </div>
+                            </div>
+                            <div class="card-body p-0">
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item">
+                                        <h5 class="mt-3">Categories</h5>
+                                    </li>
+                                    <li><a href="#"  class="list-group-item list-group-item-action"  data-category="all">All</a></li>
+                                    {% for category in categories %}
+                                    <li><a href="#"
+                                            class="list-group-item list-group-item-action" data-category="{{ category.id }}">{{category.name}}</a></li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>      
+                </div>
+
+            </div>
+            <div class="col-xl-9">
+                <div class="ecom-wrapper">
+                    <div class="ecom-content">
+                        <div class="card">
+                            <div class="card-body p-3">
+                                <div class="d-sm-flex align-items-center">
+                                    <h3>All</h3>
+                                    <ul class="list-inline ms-auto my-1">
+                                        <li class="list-inline-item">
+                                            <select class="form-select">
+                                                <option value="all">All</option>
+                                                <option value="lost">Lost</option>
+                                                <option value="found">Found</option>
+                                            </select>
+                                        </li>
+                                        <li class="list-inline-item">
+
+                                            <div class="form-search">
+                                                <i class="ti ti-search"></i>
+                                                <input type="search"
+                                                    class="form-control"
+                                                    placeholder="Search Items" />
+                                            </div>
+
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            {% for item in items %}
+                            <div class="col-sm-6 col-xl-4" data-card-category="{{ item.category.id }}"  data-post-type="{{ item.post_type }}">
+                                <div class="card product-card">
+                                    <div class="card-img-top">
+                                        <a href="{% url 'item_detail' item.id %}">
+                                           
+                                            <img src="{{ item.get_image_url }}"
+                                                alt="{{ item.title }}"
+                                                class="img-prod img-fluid {% if item.is_blurred %}blurred{% endif %}"
+                                                style="height: 300px; width: 100%; object-fit: cover;" />
+                                         
+                                        </a>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span>{{item.date_reported|date:"d M Y"}}</span>
+                                            <strong><span class="text-primary">{{ item.post_type|capfirst }}</span></strong>
+                                        </div>
+                                        <h4 class="mb-0 text-truncate"><b>{{item.title }}</b></h4>
+                                        <p
+                                            class="prod-content mb-0 text-muted">{{ item.location }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                               {% for i in "12345"|slice:":{{ 4|add:-items|length }}" %}
+                                <div class="col-sm-6 col-xl-3">
+                                    <div class="card product-card" style="opacity:0; pointer-events:none;">
+                                        <div class="card-body text-center d-flex align-items-center justify-content-center">
+                                            <div class="text-muted">
+                                                <i class="fas fa-ellipsis-h fa-2x"></i>
+                                                <p class="mt-2">..................................................</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                             {# Add placeholder cards until we reach 4 #}
+ 
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock content %}
+
+
+{% block script %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const categoryLinks = document.querySelectorAll('[data-category]');
+    const postTypeSelect = document.querySelector("select.form-select");
+    const itemSearchInput = document.querySelector(".d-sm-flex .form-search input"); // item search
+    const categorySearchInput = document.querySelector("#compo-menu-search"); // category search
+    const cards = document.querySelectorAll("[data-card-category]");
+    const title = document.querySelector(".ecom-content h3");
+
+    let activeCategory = "all";   // default
+    let activePostType = "all";   // default
+    let searchQuery = "";         // default
+
+    // Function to filter cards
+    function filterCards() {
+        cards.forEach(card => {
+            const cardCategory = card.getAttribute("data-card-category");
+            const cardPostType = card.getAttribute("data-post-type");
+            const cardText = card.textContent.toLowerCase();
+
+            const matchCategory = (activeCategory === "all" || cardCategory === activeCategory);
+            const matchPostType = (activePostType === "all" || cardPostType === activePostType);
+            const matchSearch = (searchQuery === "" || cardText.includes(searchQuery));
+
+            if (matchCategory && matchPostType && matchSearch) {
+                card.style.display = "";
+            } else {
+                card.style.display = "none";
+            }
+        });
+    }
+
+    // 🔹 Category click
+    categoryLinks.forEach(link => {
+        link.addEventListener("click", function(e) {
+            e.preventDefault();
+            activeCategory = this.getAttribute("data-category");
+
+            // Update title
+            title.textContent = this.textContent.trim();
+
+            // Highlight active
+            categoryLinks.forEach(l => l.classList.remove("active"));
+            this.classList.add("active");
+
+            filterCards();
+        });
+    });
+
+    // 🔹 Post type dropdown
+    postTypeSelect.addEventListener("change", function() {
+        activePostType = this.value.toLowerCase();
+        filterCards();
+    });
+
+    // 🔹 Item search (2nd search bar)
+    itemSearchInput.addEventListener("input", function() {
+        searchQuery = this.value.toLowerCase().trim();
+        filterCards();
+    });
+
+    // 🔹 Category search (1st search bar → filters the category list only)
+    categorySearchInput.addEventListener("input", function() {
+        const query = this.value.toLowerCase().trim();
+        categoryLinks.forEach(link => {
+            const text = link.textContent.toLowerCase();
+            if (text.includes(query) || link.getAttribute("data-category") === "all") {
+                link.style.display = "";
+            } else {
+                link.style.display = "none";
+            }
+        });
+    });
+
+    // Initial filter
+    filterCards();
+});
+
+
+</script>
+<!-- <script>
+document.addEventListener("DOMContentLoaded", function() {
+    const categoryLinks = document.querySelectorAll('[data-category]');
+    const cards = document.querySelectorAll('[data-card-category]');
+    const title = document.querySelector(".ecom-content h3");  // the <h3> "All"
+
+    categoryLinks.forEach(link => {
+        link.addEventListener("click", function(e) {
+            e.preventDefault();
+            const selected = this.getAttribute("data-category");
+
+            // Update title
+            title.textContent = this.textContent.trim();
+
+               // 🔹 Highlight active link
+            categoryLinks.forEach(l => l.classList.remove("active"));
+            this.classList.add("active");
+
+            // Filter cards
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute("data-card-category");
+                if (selected === "all" || cardCategory === selected) {
+                    card.style.display = "";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+    });
+});
+
+</script> -->
+
+{% endblock script %}

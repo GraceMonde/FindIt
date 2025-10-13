@@ -1,0 +1,332 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<!-- [Head] start -->
+
+<head>
+  <title>{% block title %}{% endblock title %}</title>
+  <!-- [Meta] -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description"
+    content="Able Pro is trending dashboard template made using Bootstrap 5 design framework. Able Pro is available in Bootstrap, React, CodeIgniter, Angular,  and .net Technologies.">
+  <meta name="keywords"
+    content="Bootstrap admin template, Dashboard UI Kit, Dashboard Template, Backend Panel, react dashboard, angular dashboard">
+  <meta name="author" content="Phoenixcoded">
+
+  <!-- [Favicon] icon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'assets/images/findit/fav/apple-touch-icon.png' %}">
+      <link rel="icon" type="image/png" sizes="32x32" href="{% static 'assets/images/findit/fav/favicon-32x32.png' %}">
+      <link rel="icon" type="image/png" sizes="16x16" href="{% static 'assets/images/findit/fav/favicon-16x16.png' %}">
+      <link rel="manifest" href="{% static 'assets/images/findit/fav/site.webmanifest' %}">
+  <!-- [Font] Family -->
+  <link rel="stylesheet" href="{% static 'assets/fonts/inter/inter.css' %}" id="main-font-link" />
+
+   <link rel="stylesheet" href="{% static 'assets/css/plugins/dataTables.bootstrap5.min.css' %}">
+  <!-- [Tabler Icons] https://tablericons.com -->
+  <link rel="stylesheet" href="{% static 'assets/fonts/tabler-icons.min.css' %}" />
+  <!-- [Feather Icons] https://feathericons.com -->
+  <link rel="stylesheet" href="{% static 'assets/fonts/feather.css' %}" />
+  <!-- [Font Awesome Icons] https://fontawesome.com/icons -->
+  <link rel="stylesheet" href="{% static 'assets/fonts/fontawesome.css' %}" />
+  <!-- [Material Icons] https://fonts.google.com/icons -->
+  <link rel="stylesheet" href="{% static 'assets/fonts/material.css' %}" />
+  <!-- [Template CSS Files] -->
+  <link rel="stylesheet" href="{% static 'assets/css/style.css' %}" id="main-style-link" />
+  <link rel="stylesheet" href="{% static 'assets/css/style-preset.css' %}" />
+
+</head>
+<!-- [Head] end -->
+<!-- [Body] Start -->
+
+<body>
+  <!-- [ Pre-loader ] start -->
+  <div class="loader-bg">
+    <div class="loader-track">
+      <div class="loader-fill"></div>
+    </div>
+  </div>
+  <!-- [ Pre-loader ] End -->
+  <!-- [ Sidebar Menu ] start -->
+{% include "base/management/partials/_sidenav.html" %}
+  <!-- [ Sidebar Menu ] end -->
+  <!-- [ Header Topbar ] start -->
+  <header class="pc-header">
+    <div class="header-wrapper"> <!-- [Mobile Media Block] start -->
+      <div class="me-auto pc-mob-drp">
+        <ul class="list-unstyled">
+          <!-- ======= Menu collapse Icon ===== -->
+          <li class="pc-h-item pc-sidebar-collapse">
+            <a href="#" class="pc-head-link ms-0" id="sidebar-hide">
+              <i class="ti ti-menu-2"></i>
+            </a>
+          </li>
+          <li class="pc-h-item pc-sidebar-popup">
+            <a href="#" class="pc-head-link ms-0" id="mobile-collapse">
+              <i class="ti ti-menu-2"></i>
+            </a>
+          </li>
+          <li class="dropdown pc-h-item">
+            <a class="pc-head-link dropdown-toggle arrow-none m-0 trig-drp-search" data-bs-toggle="dropdown" href="#"
+              role="button" aria-haspopup="false" aria-expanded="false">
+              <svg class="pc-icon">
+                <use xlink:href="#custom-search-normal-1"></use>
+              </svg>
+            </a>
+            <div class="dropdown-menu pc-h-dropdown drp-search">
+              <form class="px-3 py-2">
+                <input type="search" class="form-control border-0 shadow-none" placeholder="Search here. . ." />
+              </form>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <!-- [Mobile Media Block end] -->
+      <div class="ms-auto">
+        <ul class="list-unstyled">
+          <li class="dropdown pc-h-item">
+            <a class="pc-head-link dropdown-toggle arrow-none me-0" data-bs-toggle="dropdown" href="#" role="button"
+              aria-haspopup="false" aria-expanded="false">
+              <svg class="pc-icon">
+                <use xlink:href="#custom-sun-1"></use>
+              </svg>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end pc-h-dropdown">
+              <a href="#!" class="dropdown-item" onclick="layout_change('dark')">
+                <svg class="pc-icon">
+                  <use xlink:href="#custom-moon"></use>
+                </svg>
+                <span>Dark</span>
+              </a>
+              <a href="#!" class="dropdown-item" onclick="layout_change('light')">
+                <svg class="pc-icon">
+                  <use xlink:href="#custom-sun-1"></use>
+                </svg>
+                <span>Light</span>
+              </a>
+              <a href="#!" class="dropdown-item" onclick="layout_change_default()">
+                <svg class="pc-icon">
+                  <use xlink:href="#custom-setting-2"></use>
+                </svg>
+                <span>Default</span>
+              </a>
+            </div>
+          </li>
+
+
+          <li class="dropdown pc-h-item header-user-profile">
+            <a class="pc-head-link dropdown-toggle arrow-none me-0" data-bs-toggle="dropdown" href="#" role="button"
+              aria-haspopup="false" data-bs-auto-close="outside" aria-expanded="false">
+              <img src="{% static 'assets/images/user/avatar-2.jpg' %}" alt="user-image" class="user-avtar" />
+            </a>
+            <div class="dropdown-menu dropdown-user-profile dropdown-menu-end pc-h-dropdown">
+              <div class="dropdown-header d-flex align-items-center justify-content-between">
+                <h5 class="m-0">Profile</h5>
+              </div>
+              <div class="dropdown-body">
+                <div class="profile-notification-scroll position-relative" style="max-height: calc(100vh - 225px)">
+                  <div class="d-flex mb-1">
+                    <div class="flex-shrink-0">
+                      <img src="{% static 'assets/images/user/avatar-2.jpg' %}" alt="user-image" class="user-avtar wid-35" />
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h6 class="mb-1">{{user.first_name}} {{user.last_name}}</h6>
+                      <span>{{user.email}}</span>
+                    </div>
+                  </div>
+                  <hr class="border-secondary border-opacity-50" />
+
+               <div class="d-grid mb-3">
+                  <a href="{% url 'logout' %}" class="btn btn-primary d-flex align-items-center justify-content-center">
+                    <svg class="pc-icon me-2">
+                      <use xlink:href="#custom-logout-1-outline"></use>
+                    </svg>
+                    Logout
+                  </a>
+                </div>
+
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- [ Header ] end -->
+
+
+  {% block content %}{% endblock content %}
+  <!-- [ Main Content ] start -->
+  
+  <!-- [ Main Content ] end -->
+  <footer class="pc-footer">
+    <div class="footer-wrapper container-fluid">
+      <div class="row">
+        <div class="col my-1">
+          <p class="m-0">FindIt - <a href="#">Grace Monde</a></p>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+
+
+  <!-- [Page Specific JS] start -->
+  <script src="{% static 'assets/js/plugins/apexcharts.min.js' %}"></script>
+  <script src="{% static 'assets/js/pages/dashboard-default.js' %}"></script>
+  <!-- [Page Specific JS] end -->
+  <!-- Required Js -->
+  <script src="{% static 'assets/js/plugins/popper.min.js' %}"></script>
+  <script src="{% static 'assets/js/plugins/simplebar.min.js' %}"></script>
+  <script src="{% static 'assets/js/plugins/bootstrap.min.js' %}"></script>
+  <script src="{% static 'assets/js/fonts/custom-font.js' %}"></script>
+  <script src="{% static 'assets/js/config.js' %}"></script>
+  <script src="{% static 'assets/js/pcoded.js' %}"></script>
+  <script src="{% static 'assets/js/plugins/feather.min.js' %}"></script>
+  
+   
+
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="{% static 'assets/js/plugins/jquery.dataTables.min.js' %}"></script>
+    <script src="{% static 'assets/js/plugins/dataTables.bootstrap5.min.js' %}"></script>
+    <script>
+      // [ DOM/jquery ]
+      var total, pageTotal;
+      var table = $('#dom-jqry').DataTable();
+      // [ column Rendering ]
+      $('#colum-render').DataTable({
+        columnDefs: [
+          {
+            render: function (data, type, row) {
+              return data + ' (' + row[3] + ')';
+            },
+            targets: 0
+          },
+          {
+            visible: false,
+            targets: [3]
+          }
+        ]
+      });
+      // [ Multiple Table Control Elements ]
+      $('#multi-table').DataTable({
+        dom: '<"top"iflp<"clear">>rt<"bottom"iflp<"clear">>'
+      });
+      // [ Complex Headers With Column Visibility ]
+      $('#complex-header').DataTable({
+        columnDefs: [
+          {
+            visible: false,
+            targets: -1
+          }
+        ]
+      });
+      // [ Language file ]
+      $('#lang-file').DataTable({
+        language: {
+          url: '//cdn.datatables.net/plug-ins/9dcbecd42ad/i18n/German.json'
+        }
+      });
+      // [ Setting Defaults ]
+      $('#setting-default').DataTable();
+      // [ Row Grouping ]
+      var table1 = $('#row-grouping').DataTable({
+        columnDefs: [
+          {
+            visible: false,
+            targets: 2
+          }
+        ],
+        order: [[2, 'asc']],
+        displayLength: 25,
+        drawCallback: function (settings) {
+          var api = this.api();
+          var rows = api
+            .rows({
+              page: 'current'
+            })
+            .nodes();
+          var last = null;
+
+          api
+            .column(2, {
+              page: 'current'
+            })
+            .data()
+            .each(function (group, i) {
+              if (last !== group) {
+                $(rows)
+                  .eq(i)
+                  .before('<tr class="group"><td colspan="5">' + group + '</td></tr>');
+
+                last = group;
+              }
+            });
+        }
+      });
+      // [ Order by the grouping ]
+      $('#row-grouping tbody').on('click', 'tr.group', function () {
+        var currentOrder = table.order()[0];
+        if (currentOrder[0] === 2 && currentOrder[1] === 'asc') {
+          table.order([2, 'desc']).draw();
+        } else {
+          table.order([2, 'asc']).draw();
+        }
+      });
+      // [ Footer callback ]
+      $('#footer-callback').DataTable({
+        footerCallback: function (row, data, start, end, display) {
+          var api = this.api(),
+            data;
+
+          // Remove the formatting to get integer data for summation
+          var intVal = function (i) {
+            return typeof i === 'string' ? i.replace(/[\$,]/g, '') * 1 : typeof i === 'number' ? i : 0;
+          };
+
+          // Total over all pages
+          total = api
+            .column(4)
+            .data()
+            .reduce(function (a, b) {
+              return intVal(a) + intVal(b);
+            }, 0);
+
+          // Total over this page
+          pageTotal = api
+            .column(4, {
+              page: 'current'
+            })
+            .data()
+            .reduce(function (a, b) {
+              return intVal(a) + intVal(b);
+            }, 0);
+
+          // Update footer
+          $(api.column(4).footer()).html('$' + pageTotal + ' ( $' + total + ' total)');
+        }
+      });
+      // [ Custom Toolbar Elements ]
+      $('#c-tool-ele').DataTable({
+        dom: '<"toolbar">frtip'
+      });
+      // [ Custom Toolbar Elements ]
+      $('div.toolbar').html('<b>Custom tool bar! Text/images etc.</b>');
+      // [ custom callback ]
+      $('#row-callback').DataTable({
+        createdRow: function (row, data, index) {
+          if (data[5].replace(/[\$,]/g, '') * 1 > 150000) {
+            $('td', row).eq(5).addClass('highlight');
+          }
+        }
+      });
+    </script>
+    {% block script %}{% endblock script %}
+</body>
+<!-- [Body] end -->
+
+</html>
