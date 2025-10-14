@@ -228,59 +228,39 @@ function floatchart() {
     chart.render();
   })();
 
-  (function () {
-    var options = {
-      chart: {
-        height: 320,
-        type: 'donut'
-      },
-      series: [27, 23, 20, 17],
-      colors: ['#4680FF', '#E58A00', '#2CA87F', '#4680FF'],
-      labels: ['Total income', 'Total rent', 'Download', 'Views'],
-      fill: {
-        opacity: [1, 1, 1, 0.3]
-      },
-      legend: {
-        show: false
-      },
-      plotOptions: {
-        pie: {
-          donut: {
-            size: '65%',
-            labels: {
-              show: true,
-              name: {
-                show: true
-              },
-              value: {
-                show: true
-              }
+ (function () {
+  fetch('/api/items-summary/')
+    .then(response => response.json())
+    .then(data => {
+      var options = {
+        chart: {
+          height: 320,
+          type: 'donut'
+        },
+        series: [data.lost, data.found],
+        colors: ['#4680FF', '#E58A00'],
+        labels: ['Lost Items', 'Found Items'],
+        fill: { opacity: [1, 1] },
+        legend: { show: false },
+        plotOptions: {
+          pie: {
+            donut: {
+              size: '65%',
+              labels: { show: true }
             }
           }
-        }
-      },
-      dataLabels: {
-        enabled: false
-      },
-      responsive: [
-        {
+        },
+        dataLabels: { enabled: false },
+        responsive: [{
           breakpoint: 480,
-          options: {
-            plotOptions: {
-              pie: {
-                donut: {
-                  size: '65%',
-                  labels: {
-                    show: true
-                  }
-                }
-              }
-            }
-          }
-        }
-      ]
-    };
-    var chart = new ApexCharts(document.querySelector('#total-income-graph'), options);
-    chart.render();
-  })();
+          options: { plotOptions: { pie: { donut: { size: '65%' } } } }
+        }]
+      };
+
+      var chart = new ApexCharts(document.querySelector('#total-income-graph'), options);
+      chart.render();
+    })
+    .catch(err => console.error('Error loading chart data:', err));
+})();
+
 }
